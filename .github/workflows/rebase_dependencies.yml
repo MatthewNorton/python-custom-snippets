@@ -12,12 +12,16 @@ jobs:
         with:
           fetch-depth: 0 # otherwise, you will fail to push refs to dest repo
           ref: dependencies
-      - run: |
+
+      - name: Setup Git
+        run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git rebase origin/master
-          git push origin dependencies --force-with-lease
 
+      - name: Rebase and Push
+        run: |
+          git rebase origin/master
+          git push https://${{ secrets.GH_PAT }}@github.com/MatthewNorton/python-custom-snippets.git HEAD:dependencies --force-with-lease
 
 
 # When there is a new commit pushed to default branch.
