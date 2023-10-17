@@ -6,6 +6,10 @@ def time_to_seconds(time_str):
     h, m, s = map(int, time_str.split(':'))
     return h * 3600 + m * 60 + s
 
+def get_duration(start_time, end_time):
+    """Calculates the duration between start and end times."""
+    return end_time - start_time
+
 def get_trimmed_filename(original_filename, duration, save_path, count=0):
     # Extract file name without extension and the file extension
     base_name, extension = os.path.splitext(os.path.basename(original_filename))
@@ -18,7 +22,7 @@ def get_trimmed_filename(original_filename, duration, save_path, count=0):
 
 def trim_video(original_path, start_time, end_time, save_path):
     # Calculate trimmed video duration
-    duration = end_time - start_time
+    duration = get_duration(start_time, end_time)
     
     # Generate trimmed video filename
     count = 0
@@ -30,13 +34,11 @@ def trim_video(original_path, start_time, end_time, save_path):
     # Use ffmpeg to trim the video
     cmd = [
         "ffmpeg",
-        "-i", original_path,
         "-ss", str(start_time),
-        "-to", str(end_time),
-        "-c:v", "libx264",  # Encode video stream with x264 codec
-        "-c:a", "aac",     # Encode audio stream with AAC codec
-        "-crf", "23",      # Set quality, lower values mean higher quality. Default is 23
-        "-preset", "veryfast",  # Choose encoding speed/quality trade-off
+        "-i", original_path,
+        "-vcodec", "copy",
+        "-acodec", "copy",
+        "-t", str(duration),
         new_filename
     ]
     

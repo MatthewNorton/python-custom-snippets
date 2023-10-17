@@ -1,9 +1,12 @@
 import os
+import sys
 import tkinter as tk
-from tkinter import filedialog
-from tkinter import messagebox
+from tkinter import filedialog, messagebox
+from tkinterdnd2 import DND_FILES, TkinterDnD
 from trim_video import trim_video, time_to_seconds
 
+def drop(event):
+    video_path_var.set(event.data)
 
 def select_video_file():
     file_path = filedialog.askopenfilename(title="Select Video File", filetypes=[("MP4 files", "*.mp4")])
@@ -23,21 +26,32 @@ def start_trimming():
         if os.path.exists(video_path) and start_time < end_time:
             trim_video(video_path, start_time, end_time, save_path)
         else:
-            # You can use a tkinter messagebox to inform the user of invalid inputs
             tk.messagebox.showerror("Error", "Invalid inputs!")
-
     except ValueError:
-        # If there's an error in time conversion, show an error message
         tk.messagebox.showerror("Error", "Invalid time format. Please ensure it's in the hh:mm:ss format.")
 
+def open_saved_folder():
+    directory = save_path_var.get()
+    if os.path.exists(directory):
+        if os.name == "nt":  # Windows
+            os.startfile(directory)
+        elif os.name == "posix":  # macOS and Linux
+            os.system(f"open \"{directory}\"" if sys.platform == "darwin" else f"xdg-open \"{directory}\"")
+    else:
+        tk.messagebox.showwarning("Warning", "Folder doesn't exist!")
 
-root = tk.Tk()
+root = TkinterDnD.Tk()
 root.title("Video Trimmer")
 
-# Create and layout widgets
 video_path_var = tk.StringVar()
 tk.Label(root, text="Video Path:").pack(pady=10)
-tk.Entry(root, textvariable=video_path_var, width=40).pack(pady=5)
+
+# Add drag and drop functionality to the Entry widget for video path
+video_entry = tk.Entry(root, textvariable=video_path_var, width=40)
+video_entry.pack(pady=5)
+video_entry.drop_target_register(DND_FILES)
+video_entry.dnd_bind('<<Drop>>', drop)
+
 tk.Button(root, text="Select Video", command=select_video_file).pack(pady=5)
 
 start_time_var = tk.StringVar()
@@ -54,5 +68,6 @@ tk.Entry(root, textvariable=save_path_var, width=40).pack(pady=5)
 tk.Button(root, text="Select Save Directory", command=select_save_directory).pack(pady=5)
 
 tk.Button(root, text="Trim Video", command=start_trimming).pack(pady=20)
+tk.Button(root, text="Open Saved Folder", command=open_saved_folder).pack(pady=10)
 
 root.mainloop()
