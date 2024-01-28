@@ -48,19 +48,18 @@ def trim_video(original_path, start_time, end_time, save_path):
 
 if __name__ == "__main__":
     video_path = input("Enter the path to the video: ")
-    
+    save_path = input("Enter the location where you want the video saved: ")
+
+    # Create the directory if it doesn't exist
+    if not os.path.exists(save_path):
+        os.makedirs(save_path)
+
     try:
         start_time_str = input("Enter the start time (hh:mm:ss): ")
         start_time = time_to_seconds(start_time_str)
         
         end_time_str = input("Enter the end time (hh:mm:ss): ")
         end_time = time_to_seconds(end_time_str)
-
-        save_path = input("Enter the location where you want the video saved or cloned: ")
-
-        # Create the directory if it doesn't exist
-        if not os.path.exists(save_path):
-            os.makedirs(save_path)
 
         if os.path.exists(video_path) and start_time < end_time:
             trim_video(video_path, start_time, end_time, save_path)
