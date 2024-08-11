@@ -1,6 +1,6 @@
-# Image Hex Code Extractor
+# Get Image Hex Code Extractor
 
-This script, `imghexcode.py`, extracts the top 10 most frequent hex color codes from an image. It uses color quantization to reduce the color palette of the image, which helps in obtaining a more diverse set of dominant colors.
+This script, `get_hex_codes.py`, extracts the most frequent hex color codes from an image. It uses color quantization to reduce the color palette of the image, which helps in obtaining a more diverse set of dominant colors.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ This script, `imghexcode.py`, extracts the top 10 most frequent hex color codes 
 1. Run the script using a Python 3.x interpreter:
 
     ```sh
-    python imghexcode.py
+    python get_hex_codes.py
     ```
 
 2. You will be prompted to enter the path to your image file. The script supports JPEG, PNG, BMP, and WEBP formats. SVG format is not supported.
