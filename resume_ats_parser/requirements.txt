@@ -1,2 +1,2 @@
-PyPDF2==3.0.1
-nltk==3.8.1  # Replace with the latest version
+pypdf>=3.9.0
+nltk==<latest_version>
